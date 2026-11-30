@@ -100,8 +100,13 @@ export const useFormShallowLayout = () =>
     computed(() => ({}) as IFormLayoutContext)
   )
 
-export const useFormLayout = () =>
-  computed(() => ({
-    ...useFormDeepLayout().value,
-    ...useFormShallowLayout().value,
+export const useFormLayout = () => {
+  // inject 必须在 setup 中同步调用；若放进 computed 的 getter，
+  // 首次求值发生在 render / mounted 阶段会拿不到实例并报 inject 警告
+  const deepLayout = useFormDeepLayout()
+  const shallowLayout = useFormShallowLayout()
+  return computed(() => ({
+    ...deepLayout.value,
+    ...shallowLayout.value,
   }))
+}

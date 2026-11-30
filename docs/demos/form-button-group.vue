@@ -14,10 +14,10 @@
           <Reset>重置</Reset>
         </FormButtonGroup>
         <!-- FormItem 内部自带 Space，适合放置多个操作项 -->
-        <FormButtonGroup.Item :gutter="12">
+        <FormButtonGroup.FormItem :gutter="12">
           <Submit>保存</Submit>
           <Reset>取消</Reset>
-        </FormButtonGroup.Item>
+        </FormButtonGroup.FormItem>
       </Form>
 
       <div>

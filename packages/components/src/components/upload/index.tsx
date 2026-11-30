@@ -108,8 +108,12 @@ const useUploadProps = (props: Record<string, any>, attrs: Record<string, any>) 
   const onChange = (_file: any, uploadFiles: any[]) => {
     merged.onChange?.(normalizeFileList([...uploadFiles]))
   }
+  // textContent / serviceErrorMessage 是本组件自有属性，不能透传给 ElUpload：
+  // 未声明的 textContent 会作为 attr 落到 ElUpload 根 div，Vue 会直接给根节点赋
+  // textContent，把 ElUpload 已渲染的内部 DOM 整体替换成一段文本
+  const { textContent: _textContent, serviceErrorMessage: _serviceErrorMessage, ...rest } = merged
   return {
-    ...merged,
+    ...rest,
     fileList: normalizeFileList(merged.fileList),
     onChange,
   }
@@ -134,7 +138,7 @@ const UploadWrapper = defineComponent<UploadWrapperProps>({
             <ElIcon>
               <UploadIcon />
             </ElIcon>
-            {props.textContent as VNodeChild}
+            {props.textContent}
           </ElButton>
         ) : null
       return (
@@ -168,7 +172,7 @@ const DraggerWrapper = defineComponent<UploadWrapperProps>({
                 <ElIcon class="el-icon--upload">
                   <UploadFilled />
                 </ElIcon>
-                {props.textContent && <div class="el-upload__text">{props.textContent as VNodeChild}</div>}
+                {props.textContent && <div class="el-upload__text">{props.textContent}</div>}
               </>
             )}
           </ElUpload>

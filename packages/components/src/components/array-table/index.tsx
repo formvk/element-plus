@@ -269,13 +269,15 @@ export const ArrayTable = defineComponent<
                   total={total.value}
                   pageSizes={[10, 20, 50, 100]}
                   layout={(paginationConfig.value.layout as string) ?? 'total, sizes, prev, pager, next, jumper'}
-                  {...({ 'onCurrent-change': (page: number) => (current.value = page) } as any)}
-                  {...({
-                    'onSize-change': (size: number) => {
+                  {...{
+                    /* ElPagination 运行时只识别 camelCase / update 监听器，
+                       类型声明只有 kebab-case，update 事件可同时满足两者 */
+                    'onUpdate:current-page': (page: number) => (current.value = page),
+                    'onUpdate:page-size': (size: number) => {
                       pageSize.value = size
                       current.value = 1
                     },
-                  } as any)}
+                  }}
                 />
               </div>
             ) : null}

@@ -53,7 +53,7 @@ const compactOptions = (options: Record<string, any>): IGridOptions => {
   }, {} as IGridOptions)
 }
 
-export const FormGrid = defineComponent({
+export const FormGrid = defineComponent<IFormGridProps>({
   name: 'FormGrid',
   inheritAttrs: false,
   props: {

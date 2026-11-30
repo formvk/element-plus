@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { Form, arrayComponents, createFormGrid, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ref } from 'vue'
+import { markRaw, ref } from 'vue'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -42,7 +42,9 @@ const grid = createFormGrid({
 
 const schema = createSchema({
   grid: f.FormGrid({
-    componentProps: { grid },
+    // schema 会把 componentProps 转成响应式数据，类实例需要 markRaw
+    // 保持原型方法（connect 等），否则会被展开成普通对象
+    componentProps: { grid: markRaw(grid) },
     properties: {
       name: f.Input({ title: '姓名' }),
       email: f.Input({ title: '邮箱' }),

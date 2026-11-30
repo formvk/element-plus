@@ -186,7 +186,8 @@ export const EditablePopover = defineComponent<PopoverProps & { title?: any; sty
           }}
         >
           {{
-            default: () => (
+            // ElPopover 的 reference 是触发元素，default 是浮层内容
+            reference: () => (
               <div>
                 <BaseItem class={`${prefixCls}-trigger`}>
                   <div class={`${prefixCls}-content`}>
@@ -204,7 +205,7 @@ export const EditablePopover = defineComponent<PopoverProps & { title?: any; sty
                 </BaseItem>
               </div>
             ),
-            content: () => slots.default?.(),
+            default: () => slots.default?.(),
           }}
         </ElPopover>
       )

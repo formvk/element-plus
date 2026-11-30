@@ -174,20 +174,20 @@ settings:
 catalogs:
   default:
     '@formvk/core':
-      specifier: ~1.2.0-beta.4
-      version: 1.2.0-beta.4
+      specifier: ~1.2.0-beta.6
+      version: 1.2.0-beta.6
     '@formvk/models':
-      specifier: ~1.2.0-beta.4
-      version: 1.2.0-beta.4
+      specifier: ~1.2.0-beta.6
+      version: 1.2.0-beta.6
     '@formvk/schema':
-      specifier: ~1.2.0-beta.4
-      version: 1.2.0-beta.4
+      specifier: ~1.2.0-beta.6
+      version: 1.2.0-beta.6
     '@formvk/shared':
-      specifier: ~1.2.0-beta.4
-      version: 1.2.0-beta.4
+      specifier: ~1.2.0-beta.6
+      version: 1.2.0-beta.6
     '@formvk/vue':
-      specifier: ~1.2.0-beta.4
-      version: 1.2.0-beta.4
+      specifier: ~1.2.0-beta.6
+      version: 1.2.0-beta.6
 
 overrides:
   '@vue/reactivity': ^3.5.44
@@ -201,16 +201,16 @@ importers:
         version: 2.3.2(vue@3.5.46(typescript@6.0.3))
       '@formvk/core':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/models':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/schema':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/vue':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4(vue@3.5.46(typescript@6.0.3))
+        version: 1.2.0-beta.6(vue@3.5.46(typescript@6.0.3))
       '@microsoft/api-extractor':
         specifier: ^7.60.1
         version: 7.60.1(@types/node@24.19.2)
@@ -267,7 +267,7 @@ importers:
         version: 8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)
       vite-plugin-dts:
         specifier: ^5.1.2
-        version: 5.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
+        version: 5.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(@vue/language-core@3.3.14)(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
       vitepress:
         specifier: ^2.0.0-alpha.21
         version: 2.0.0-alpha.21(@types/node@24.19.2)(async-validator@4.2.5)(postcss@8.5.33)(sass@1.108.2)(sortablejs@1.15.7)(typescript@6.0.3)(yaml@2.9.1)
@@ -283,6 +283,9 @@ importers:
       vue:
         specifier: ^3.5.46
         version: 3.5.46(typescript@6.0.3)
+      vue-tsc:
+        specifier: ^3.3.14
+        version: 3.3.14(typescript@6.0.3)
 
   packages/components:
     dependencies:
@@ -291,19 +294,19 @@ importers:
         version: 2.3.2(vue@3.5.46(typescript@6.0.3))
       '@formvk/core':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/models':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/schema':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/shared':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4
+        version: 1.2.0-beta.6
       '@formvk/vue':
         specifier: 'catalog:'
-        version: 1.2.0-beta.4(vue@3.5.46(typescript@6.0.3))
+        version: 1.2.0-beta.6(vue@3.5.46(typescript@6.0.3))
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -513,29 +516,29 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@formvk/core@1.2.0-beta.4':
-    resolution: {integrity: sha512-WAXbJP233tixH7b/noYTWMoXb+g9OvOGCbcs7m/ge+7M8iCWWWWC3VfsbTszqm4Y1VjpXw+/lP8vZZlSGz6r7g==}
+  '@formvk/core@1.2.0-beta.6':
+    resolution: {integrity: sha512-jtrhYQoInR6oeEuHtrTaTZPi12CsoZT1r8B0SwJ+4gRei87B0OCuUc7doRcLk2+DnyhiyWO8byVKkPKEi0uecA==}
 
-  '@formvk/models@1.2.0-beta.4':
-    resolution: {integrity: sha512-clst7vOGtlVe2UoXHzFV7CowwBDDYkWUZSVaIInq+dawfZTcS3RurWL9dae5GT8+vAPe52q+KuzFHtq03mD6Kg==}
+  '@formvk/models@1.2.0-beta.6':
+    resolution: {integrity: sha512-zoXpZ1giNjqaDACon8MVin9deQ6JerjMnxYbp9YvgLNLB0KVbRBKua7upfeng9h2y7JWSfMhQSDOeDwGMLTXDQ==}
 
-  '@formvk/path@1.2.0-beta.4':
-    resolution: {integrity: sha512-lLGRjItb+jeomOJskfCXwehQwWXnkxgQJvssiah/lx+9lJiQFzW0Td+cty2x6X6mE1SdGJFMJZz+r4/QDlAL/g==}
+  '@formvk/path@1.2.0-beta.6':
+    resolution: {integrity: sha512-uqE49HdxFO19STtNMakx90gW6Xaj5XKMQuhvCh6LImawQ1PktckX+LuXdLwN3kOpb97md0v8rPxukDOp/s2dnQ==}
 
-  '@formvk/reactive@1.2.0-beta.4':
-    resolution: {integrity: sha512-eVqN7/k5iRSrvRxaTgnNCplxN1TmGNwpan/Fbb1KANnBh7oAPfV7wZ6gPuH7oF1JKzEdsnuZUq0ZyjCN8YM9/g==}
+  '@formvk/reactive@1.2.0-beta.6':
+    resolution: {integrity: sha512-c6Twk0Vh2GGJV10HIccROkv4VF0+nWZT1xM4M/XXghbKBXd5rjqtnW4UmIUHTH14PTmZZdgiPmOkEOuFey5R1w==}
 
-  '@formvk/schema@1.2.0-beta.4':
-    resolution: {integrity: sha512-ryzPUO4szYj2M8IyzhhUDk+SqWAMBAtGXpOSB4IPbitdW9AGty8M3WlDEBzV89Bn6JWd2G91x5wUeGaphP2zcw==}
+  '@formvk/schema@1.2.0-beta.6':
+    resolution: {integrity: sha512-pROUjCcDAuf9JU8yTEay87VT2kPfPnO26qDGfiOmBem+6z0f33Mq7V6C9lAt63sIMKCSO8T6dLg7kevdbK1MHA==}
 
-  '@formvk/shared@1.2.0-beta.4':
-    resolution: {integrity: sha512-8gGB7HgI9ydqInYnMYh6rigUJvmryorC/4AQI0FhRntJ9rJNU6+fEV7Kn2/HTEFX+k/WwaPKW1upUQSEOEaJiA==}
+  '@formvk/shared@1.2.0-beta.6':
+    resolution: {integrity: sha512-EavaI2t8898rpj6IKMUPV6wEV3+8qcCa/wERKoGSrVkatAuzExiM4x5cGcXiw3yoJOwCHZ9vZdsHaH4IfbMXiQ==}
 
-  '@formvk/validator@1.2.0-beta.4':
-    resolution: {integrity: sha512-BDLOdSzxVT8xZUyu6dR7fvNDjjZ6B4Es3AF2zTgPPDmVIMWPx3G8Lz7czXgbJ8yVvHa4TwREbwBK/sgnK5/hsg==}
+  '@formvk/validator@1.2.0-beta.6':
+    resolution: {integrity: sha512-yCT2bKkvErHuDJX70eGgCp9CM1FABTY8ZcnVQBvYnaXoZAqR+5WzqbLdJXEXi7p4jvSZ2QRk2cH9KMkoG4VNXg==}
 
-  '@formvk/vue@1.2.0-beta.4':
-    resolution: {integrity: sha512-P0LrHyVTMeLBxThnTm2sxfl38lHjU5LDiG9kSDgdPRgaiOQ0nqCX6hWQ9jUgWmE+7gLYXI6Xy1LWckFsbOOxLQ==}
+  '@formvk/vue@1.2.0-beta.6':
+    resolution: {integrity: sha512-GlY2UpGHJnAs6VfBSO2y3GNS0NCibwvFWJ3/w0biksWJ/lRZcHC4ZTDB7bUDbu3FULFmE4Ojokpo5l1x84jnPg==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -1614,8 +1617,19 @@ packages:
   '@vitest/spy@5.1.1':
     resolution: {integrity: sha512-6K8C6alQG1/Yc8/ZI22iJS7JEsxPdVzqtqDq+/xM4Z0mGVykemMVjLhqMy/q6/IHYG3kKD8hKSwRen/ZdyI9vQ==}
 
+  '@volar/language-core@2.4.30':
+    resolution: {integrity: sha512-73fjwEV8wat6aOZ6U/y/hqtE30ocrIWECg67b0txGczOMNw+MffLmvJ5fnFfN9drVUEYZzLdaNo6VAy6G6avMw==}
+
   '@volar/language-core@2.4.31':
     resolution: {integrity: sha512-OM+OZfynHa1/4WlC8klqvwTQVmhYUZuwpAKdfl/rlvK8jaIozMD5qwXsOkxcRJA2tC+TEFsG1K81lNP4s/IAzQ==}
+
+  '@volar/language-service@2.4.30':
+    resolution: {integrity: sha512-w/xDsASiqC71ggCOm7sTDXDNk/l72XEptodeRC68tgZ0e5QM4hM3zAqBGC7mBctvhrpYwKfMG+t9xcUo2hEFtA==}
+    peerDependencies:
+      typescript: <7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@volar/language-service@2.4.31':
     resolution: {integrity: sha512-LM9HFsBVhHZ7RbFUZK9P23FvamK8XCDcN0kNgOTts02wVgnygo3ReLbmBmUZ3GuYnrYn6HHoQvqk/eHIzzTnrg==}
@@ -1625,8 +1639,19 @@ packages:
       typescript:
         optional: true
 
+  '@volar/source-map@2.4.30':
+    resolution: {integrity: sha512-zym1ob/KwDDyN+0jGVtxwbxJSRRnUvv5HspCtz3yEfVVdCG4/dzxJktMGPAgemqRuVs81O0o/y0q3qOUErR8kg==}
+
   '@volar/source-map@2.4.31':
     resolution: {integrity: sha512-odi31S3mKm57aO7Pd5P624FmGIB49U4lUPnYRUKvCDa8WZy5N5Yb+GMp2WJNaeIr4+q0ijNpuHsJLrfEiWvHtA==}
+
+  '@volar/typescript@2.4.30':
+    resolution: {integrity: sha512-/DgA5tgYFPfrLFuSjIMXMGHk1LQv2+P8eny6+BhGNzFJELWIW7UZlc56ZLIRFhLsPpMfIFxM8/HvOPBggrjTZg==}
+    peerDependencies:
+      typescript: <7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@volar/typescript@2.4.31':
     resolution: {integrity: sha512-OBHLLAi03AmaRWqzytdFhgtW2B3HM+2/vXFkvnZAlEKltalUTyu+No7g9aZx7e9efrDLOtHsd/3PgCHSfgVJ/Q==}
@@ -1672,6 +1697,9 @@ packages:
 
   '@vue/devtools-shared@8.2.1':
     resolution: {integrity: sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==}
+
+  '@vue/language-core@3.3.14':
+    resolution: {integrity: sha512-kRB+3hHg0c+BdD1XLAvwjVMQd5pC05zijSlPDRI3ERvC/s04JlRs5upy2KjeMg/9m9oD5zuMVh9yVvkKfZqoJg==}
 
   '@vue/reactivity@3.5.46':
     resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
@@ -1798,6 +1826,9 @@ packages:
 
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+
+  alien-signals@3.2.1:
+    resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -2876,6 +2907,9 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
+  muggle-string@0.4.1:
+    resolution: {integrity: sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==}
+
   mute-stream@3.0.0:
     resolution: {integrity: sha512-dkEJPVvun4FryqBmZ5KhDo0K9iDXAwn08tMLDinNdRBNPcYEDiWYysLcc6k3mjTMlbP9KyylvRpd4wFtwrT9rw==}
     engines: {node: ^20.17.0 || >=22.9.0}
@@ -3731,6 +3765,12 @@ packages:
   vue-component-type-helpers@3.3.14:
     resolution: {integrity: sha512-Pq3+OnbCiPCHk0R7KSZrx+j/XXaUn2kSQ1epxq60w8CPbByLjC1EJgV51n4WY851sTXUVzsNMuitywdkdVyKjA==}
 
+  vue-tsc@3.3.14:
+    resolution: {integrity: sha512-URAu2H9AuMZMg9GCgnqbaHHHd8pBZRAwNV2e2yYS8VDsoTVXHiOSo663OS6DkEvauQ2yixn5TPFJ9WV9QIspkA==}
+    hasBin: true
+    peerDependencies:
+      typescript: '>=5.0.0'
+
   vue@3.5.46:
     resolution: {integrity: sha512-0kW5CgfjMPBqmH158049SaE1muufp+K/ZyrwvSEwrwYky6QB7zL2y8kXfruneKb9O12eh0xAJL6CVSpzb9o0Kg==}
     peerDependencies:
@@ -4106,47 +4146,47 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@formvk/core@1.2.0-beta.4':
+  '@formvk/core@1.2.0-beta.6':
     dependencies:
-      '@formvk/reactive': 1.2.0-beta.4
-      '@formvk/shared': 1.2.0-beta.4
-      '@formvk/validator': 1.2.0-beta.4
+      '@formvk/reactive': 1.2.0-beta.6
+      '@formvk/shared': 1.2.0-beta.6
+      '@formvk/validator': 1.2.0-beta.6
       '@swc/helpers': 0.5.24
 
-  '@formvk/models@1.2.0-beta.4':
+  '@formvk/models@1.2.0-beta.6':
     dependencies:
-      '@formvk/core': 1.2.0-beta.4
-      '@formvk/reactive': 1.2.0-beta.4
-      '@formvk/schema': 1.2.0-beta.4
-      '@formvk/shared': 1.2.0-beta.4
+      '@formvk/core': 1.2.0-beta.6
+      '@formvk/reactive': 1.2.0-beta.6
+      '@formvk/schema': 1.2.0-beta.6
+      '@formvk/shared': 1.2.0-beta.6
       '@swc/helpers': 0.5.24
 
-  '@formvk/path@1.2.0-beta.4': {}
+  '@formvk/path@1.2.0-beta.6': {}
 
-  '@formvk/reactive@1.2.0-beta.4':
+  '@formvk/reactive@1.2.0-beta.6':
     dependencies:
       '@vue/reactivity': 3.5.46
 
-  '@formvk/schema@1.2.0-beta.4':
+  '@formvk/schema@1.2.0-beta.6':
     dependencies:
-      '@formvk/core': 1.2.0-beta.4
-      '@formvk/reactive': 1.2.0-beta.4
-      '@formvk/shared': 1.2.0-beta.4
+      '@formvk/core': 1.2.0-beta.6
+      '@formvk/reactive': 1.2.0-beta.6
+      '@formvk/shared': 1.2.0-beta.6
 
-  '@formvk/shared@1.2.0-beta.4':
+  '@formvk/shared@1.2.0-beta.6':
     dependencies:
-      '@formvk/path': 1.2.0-beta.4
+      '@formvk/path': 1.2.0-beta.6
 
-  '@formvk/validator@1.2.0-beta.4':
+  '@formvk/validator@1.2.0-beta.6':
     dependencies:
-      '@formvk/shared': 1.2.0-beta.4
+      '@formvk/shared': 1.2.0-beta.6
 
-  '@formvk/vue@1.2.0-beta.4(vue@3.5.46(typescript@6.0.3))':
+  '@formvk/vue@1.2.0-beta.6(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@formvk/core': 1.2.0-beta.4
-      '@formvk/reactive': 1.2.0-beta.4
-      '@formvk/schema': 1.2.0-beta.4
-      '@formvk/shared': 1.2.0-beta.4
+      '@formvk/core': 1.2.0-beta.6
+      '@formvk/reactive': 1.2.0-beta.6
+      '@formvk/schema': 1.2.0-beta.6
+      '@formvk/shared': 1.2.0-beta.6
       vue: 3.5.46(typescript@6.0.3)
 
   '@gar/promise-retry@1.0.3': {}
@@ -5087,9 +5127,22 @@ snapshots:
 
   '@vitest/spy@5.1.1': {}
 
+  '@volar/language-core@2.4.30':
+    dependencies:
+      '@volar/source-map': 2.4.30
+
   '@volar/language-core@2.4.31':
     dependencies:
       '@volar/source-map': 2.4.31
+
+  '@volar/language-service@2.4.30(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      vscode-languageserver-protocol: 3.18.6
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3
 
   '@volar/language-service@2.4.31(typescript@6.0.3)':
     dependencies:
@@ -5100,7 +5153,18 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+  '@volar/source-map@2.4.30': {}
+
   '@volar/source-map@2.4.31': {}
+
+  '@volar/typescript@2.4.30(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      '@volar/language-service': 2.4.30(typescript@6.0.3)
+      path-browserify: 1.0.1
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3
 
   '@volar/typescript@2.4.31(typescript@6.0.3)':
     dependencies:
@@ -5182,6 +5246,16 @@ snapshots:
       perfect-debounce: 2.1.0
 
   '@vue/devtools-shared@8.2.1': {}
+
+  '@vue/language-core@3.3.14':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      '@vue/compiler-dom': 3.5.46
+      '@vue/shared': 3.5.46
+      alien-signals: 3.2.1
+      muggle-string: 0.4.1
+      path-browserify: 1.0.1
+      picomatch: 4.0.7
 
   '@vue/reactivity@3.5.46':
     dependencies:
@@ -5272,6 +5346,8 @@ snapshots:
       fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
+
+  alien-signals@3.2.1: {}
 
   ansi-regex@5.0.1: {}
 
@@ -6481,6 +6557,8 @@ snapshots:
 
   ms@2.1.3: {}
 
+  muggle-string@0.4.1: {}
+
   mute-stream@3.0.0: {}
 
   mute-stream@4.0.0: {}
@@ -7278,7 +7356,7 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unplugin-dts@1.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)):
+  unplugin-dts@1.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(@vue/language-core@3.3.14)(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.5.1
       '@volar/typescript': 2.4.31(typescript@6.0.3)
@@ -7292,6 +7370,7 @@ snapshots:
       unplugin: 2.3.11
     optionalDependencies:
       '@microsoft/api-extractor': 7.60.1(@types/node@24.19.2)
+      '@vue/language-core': 3.3.14
       rolldown: 1.2.19
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -7326,9 +7405,9 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite-plugin-dts@5.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)):
+  vite-plugin-dts@5.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(@vue/language-core@3.3.14)(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)):
     dependencies:
-      unplugin-dts: 1.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
+      unplugin-dts: 1.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(@vue/language-core@3.3.14)(rolldown@1.2.19)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
     optionalDependencies:
       '@microsoft/api-extractor': 7.60.1(@types/node@24.19.2)
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)
@@ -7463,6 +7542,12 @@ snapshots:
   vscode-uri@3.2.0: {}
 
   vue-component-type-helpers@3.3.14: {}
+
+  vue-tsc@3.3.14(typescript@6.0.3):
+    dependencies:
+      '@volar/typescript': 2.4.30(typescript@6.0.3)
+      '@vue/language-core': 3.3.14
+      typescript: 6.0.3
 
   vue@3.5.46(typescript@6.0.3):
     dependencies:
