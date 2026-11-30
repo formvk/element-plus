@@ -9,6 +9,42 @@
 - 内置的五种数组形态都不满足设计时，基于 `ArrayBase` 自定义数组渲染。
 - 只需要选择现成形态时，直接使用 [ArrayItems](/components/array-items) 等上层组件。
 
+## items 为数组（元组）
+
+数组 Schema 的 `items` 除单个 schema 外，也支持传入 schema 数组，按数组下标匹配每一项：
+
+```ts
+const schema = createSchema({
+  contacts: f.ArrayItems([
+    f.Object({ name: f.Input({ title: '姓名' }) }),
+    f.Object({ email: f.Input({ title: '邮箱' }) }),
+  ]),
+})
+```
+
+- `ArrayItems`、`ArrayCards`、`ArrayCollapse`、`ArrayTabs` 按索引取对应 schema 渲染；索引超出元组长度时由 `itemSchemaMode` 决定取用方式。
+- `ArrayTable` / `SelectTable` 会合并元组中各 schema 声明的 `Column` 列，不支持逐项取用策略。
+
+### itemSchemaMode
+
+索引在元组长度内始终按位置取 `items[index]`，只有越界时才区分策略。通过数组容器的 `componentProps` 传入，适用于 `ArrayItems` / `ArrayCards` / `ArrayCollapse` / `ArrayTabs`：
+
+| 值 | 说明 |
+| --- | --- |
+| `'first'` | 默认。越界项复用 `items[0]` |
+| `'loop'` | 越界项按 `items[index % items.length]` 循环取用，即 `0101…` 交替 |
+
+<demo vue="../demos/array-tuple-mode.vue" title="itemSchemaMode 对比" description="4 条数据配 2 元素元组：first 从第 3 项起始终渲染姓名，loop 则姓名、邮箱交替" />
+
+```ts
+const schema = createSchema({
+  contacts: f.ArrayItems(
+    [f.Object({ name: f.Input({ title: '姓名' }) }), f.Object({ email: f.Input({ title: '邮箱' }) })],
+    { componentProps: { itemSchemaMode: 'loop' } }
+  ),
+})
+```
+
 ## 成员
 
 | 成员 | 说明 |
@@ -102,15 +138,22 @@ f.Copy({
 
 ## 自定义数组组件
 
-基于 `ArrayBase` 自定义数组组件时，用 `useField` / `useFieldSchema` 读取当前数组字段，用 `ArrayBaseItem` 为每一项提供上下文：
+基于 `ArrayBase` 自定义数组组件时，用 `useField` / `useFieldSchema` 读取当前数组字段，用 `ArrayBaseItem` 为每一项提供上下文。数组 Schema 的 `items` 既可能是单个 Schema，也可能是 Schema 数组（JSON Schema 元组），需要按当前下标取项：
 
 ```vue
 <script setup lang="ts">
 import { ArrayBase, ArrayBaseItem } from '@formvk/element-plus'
 import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
+import type { Schema } from '@formvk/schema'
 
 const field = useField()
 const schema = useFieldSchema()
+
+// 元组 items 按位置取项，超出长度回退到首项
+const itemSchema = (index: number): Schema | undefined => {
+  const items = schema.value?.items
+  return Array.isArray(items) ? items[index] || items[0] : items
+}
 </script>
 
 <template>
@@ -121,7 +164,7 @@ const schema = useFieldSchema()
       :index="index"
       :record="item"
     >
-      <RecursionField :schema="schema.items" :name="index" />
+      <RecursionField :schema="itemSchema(index)" :name="index" />
     </ArrayBaseItem>
   </ArrayBase>
 </template>
@@ -131,3 +174,4 @@ const schema = useFieldSchema()
 
 - 操作组件通过 `ArrayBaseItem` 的上下文自动获取当前项索引，无需手动传 `index`。
 - 字段 `pattern` 不是 `editable` 时，`SortHandle`、`Remove`、`Copy`、`MoveUp`、`MoveDown` 会自动隐藏；`Addition` 在 `editable` / `disabled` 下保留。
+- 数组 Schema 的 `items` 可能是单个 Schema，也可能是 Schema 数组（JSON Schema 元组）：`ArrayItems` / `ArrayCards` / `ArrayCollapse` / `ArrayTabs` 按索引取项，越界行为由 `itemSchemaMode` 控制；`ArrayTable` / `SelectTable` 合并元组列。自定义数组组件需遵循同样的取项规则。

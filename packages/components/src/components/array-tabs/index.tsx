@@ -3,8 +3,19 @@ import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
 import { ElBadge, ElTabPane, ElTabs } from 'element-plus'
 import type { TabsPropsPublic } from 'element-plus'
 import { computed, defineComponent, ref } from 'vue'
+import type { PropType } from 'vue'
 
-import { usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { getArrayItemSchema, usePrefixCls } from '../../shared'
+
+export interface IArrayTabsProps extends TabsPropsPublic {
+  prefixCls?: string
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
 
 const FeedbackBadge = defineComponent({
   name: 'ArrayTabsFeedbackBadge',
@@ -30,11 +41,12 @@ const FeedbackBadge = defineComponent({
   },
 })
 
-export const ArrayTabs = defineComponent<TabsPropsPublic & { prefixCls?: string }>({
+export const ArrayTabs = defineComponent<IArrayTabsProps>({
   name: 'ArrayTabs',
   inheritAttrs: false,
   props: {
     prefixCls: String,
+    itemSchemaMode: String as PropType<ArrayItemSchemaMode>,
   },
   setup(props, { attrs }) {
     const field = useField<ArrayField>()
@@ -93,9 +105,7 @@ export const ArrayTabs = defineComponent<TabsPropsPublic & { prefixCls?: string 
           onEdit={onEdit}
         >
           {dataSource.value.map((_, index) => {
-            const items = Array.isArray(schema.value?.items)
-              ? schema.value.items[index] || schema.value.items[0]
-              : schema.value?.items
+            const items = getArrayItemSchema(schema.value?.items, index, props.itemSchemaMode)
             return (
               <ElTabPane
                 key={String(currentField.getRecordKey(index))}

@@ -1,11 +1,11 @@
 import type { ArrayField } from '@formvk/core'
 import type { Schema } from '@formvk/schema'
 import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
-import { defineComponent, computed } from 'vue'
-import type { HTMLAttributes } from 'vue'
+import { computed, defineComponent } from 'vue'
+import type { HTMLAttributes, PropType } from 'vue'
 
-import { isComponentOf, SortableContainer, usePrefixCls } from '../../shared'
-import { cls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { cls, getArrayItemSchema, isComponentOf, SortableContainer, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 
 const isAdditionComponent = (schema: Schema) => {
@@ -24,8 +24,16 @@ const useAddition = () => {
   )
 }
 
-export const ArrayItems = defineComponent<HTMLAttributes>(
-  (_, { attrs }) => {
+export interface IArrayItemsProps extends HTMLAttributes {
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
+export const ArrayItems = defineComponent<IArrayItemsProps>(
+  (props, { attrs }) => {
     const field = useField<ArrayField>()
     const schema = useFieldSchema()
     const prefixCls = usePrefixCls('array-items')
@@ -48,9 +56,7 @@ export const ArrayItems = defineComponent<HTMLAttributes>(
               }}
             >
               {dataSource.map((_item, index) => {
-                const items = Array.isArray(currentSchema.items)
-                  ? currentSchema.items[index] || currentSchema.items[0]
-                  : currentSchema.items
+                const items = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
                 return (
                   // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
                   <ArrayBaseItem
@@ -73,7 +79,13 @@ export const ArrayItems = defineComponent<HTMLAttributes>(
       )
     }
   },
-  { name: 'ArrayItems', inheritAttrs: false }
+  {
+    name: 'ArrayItems',
+    inheritAttrs: false,
+    props: {
+      itemSchemaMode: String as PropType<ArrayItemSchemaMode>,
+    },
+  }
 )
 
 export const ArrayItemsItem = defineComponent<HTMLAttributes & { type?: 'card' | 'divide' }>({

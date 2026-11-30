@@ -1,4 +1,5 @@
 export * from '../hooks'
+export * from './array'
 export * from './cls'
 export * from './component'
 export * from './dayjs'

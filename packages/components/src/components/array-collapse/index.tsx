@@ -5,8 +5,10 @@ import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
 import { ElBadge, ElCard, ElCollapse, ElCollapseItem, ElEmpty } from 'element-plus'
 import type { CollapseProps } from 'element-plus'
 import { computed, defineComponent, ref, watch } from 'vue'
+import type { PropType } from 'vue'
 
-import { cls, isComponentOf, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { cls, getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 
 export interface IArrayCollapseProps {
@@ -14,6 +16,11 @@ export interface IArrayCollapseProps {
   defaultOpenPanelCount?: number
   accordion?: boolean
   prefixCls?: string
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
 }
 
 const isAdditionComponent = (schema: Schema) => {
@@ -64,6 +71,7 @@ export const ArrayCollapse = defineComponent<CollapseProps & IArrayCollapseProps
     defaultOpenPanelCount: { type: Number, default: 5 },
     accordion: Boolean,
     prefixCls: String,
+    itemSchemaMode: String as PropType<ArrayItemSchemaMode>,
   },
   setup(props, { attrs }) {
     const field = useField<ArrayField>()
@@ -155,9 +163,7 @@ export const ArrayCollapse = defineComponent<CollapseProps & IArrayCollapseProps
             }}
           >
             {dataSource.flatMap((item, index) => {
-              const items = Array.isArray(currentSchema.items)
-                ? currentSchema.items[index] || currentSchema.items[0]
-                : currentSchema.items
+              const items = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
               if (!items) return []
               const panelProps = currentField.query(`${currentField.address}.${index}`).get('componentProps')
               const panelSchemaProps = items.componentProps ?? {}

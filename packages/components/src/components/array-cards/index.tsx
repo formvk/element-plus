@@ -5,7 +5,8 @@ import { ElCard, ElEmpty } from 'element-plus'
 import { computed, defineComponent } from 'vue'
 import type { PropType, VNodeChild } from 'vue'
 
-import { cls, isComponentOf, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { cls, getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 
 const isAdditionComponent = (schema: Schema) => {
@@ -42,12 +43,23 @@ const isOperationComponent = (schema: Schema) => {
   )
 }
 
-export const ArrayCards = defineComponent({
+export interface IArrayCardsProps {
+  title?: VNodeChild
+  extra?: VNodeChild
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
+export const ArrayCards = defineComponent<IArrayCardsProps>({
   name: 'ArrayCards',
   inheritAttrs: false,
   props: {
     title: { type: null as unknown as PropType<VNodeChild>, default: undefined },
     extra: { type: null as unknown as PropType<VNodeChild>, default: undefined },
+    itemSchemaMode: String as PropType<ArrayItemSchemaMode>,
   },
   setup(props, { attrs, slots }) {
     const field = useField<ArrayField>()
@@ -125,9 +137,7 @@ export const ArrayCards = defineComponent({
             </ElCard>
           ) : null}
           {dataSource.map((_, index) => {
-            const items = Array.isArray(currentSchema.items)
-              ? currentSchema.items[index] || currentSchema.items[0]
-              : currentSchema.items
+            const items = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
             // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
             return (
               <ArrayBaseItem

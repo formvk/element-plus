@@ -137,7 +137,7 @@ export const SelectTable = defineComponent<SelectTablePublicProps>({
         return []
       }
 
-      const parseArrayItems = (schemaItems: any) => {
+      const parseArrayItems = (schemaItems: Schema['items'] | undefined) => {
         if (!schemaItems) return []
         const items = isArr(schemaItems) ? schemaItems : [schemaItems]
         return items.reduce<ObservableColumnSource[]>((columns, itemSchema) => {
@@ -146,9 +146,7 @@ export const SelectTable = defineComponent<SelectTablePublicProps>({
       }
 
       const currentSchema = schema.value
-      const validSchema = (
-        currentSchema.type === 'array' && currentSchema.items ? currentSchema.items : currentSchema
-      ) as Schema | Schema[]
+      const validSchema = currentSchema.type === 'array' && currentSchema.items ? currentSchema.items : currentSchema
       return parseArrayItems(validSchema)
     })
 
