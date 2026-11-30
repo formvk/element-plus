@@ -8,12 +8,14 @@ $namespace: 'el' !default;
 // 桥接层自身的类名前缀，跟随 Element Plus 的 namespace（默认 el-formvk）
 $prefix: '#{$namespace}-formvk' !default;
 $border-color: var(--#{$namespace}-border-color-lighter, #ebeef5);
+$border-base: var(--#{$namespace}-border-color, #dcdfe6);
 $border-hover: var(--#{$namespace}-border-color-hover, #c0c4cc);
 $text-color: var(--#{$namespace}-text-color-regular, #606266);
 $text-heading: var(--#{$namespace}-text-color-primary, #303133);
 $text-secondary: var(--#{$namespace}-text-color-secondary, #909399);
 $fill-blank: var(--#{$namespace}-fill-color-blank, #fff);
 $primary: var(--#{$namespace}-color-primary, #409eff);
+$primary-light-3: var(--#{$namespace}-color-primary-light-3, #79bbff);
 $primary-light-7: var(--#{$namespace}-color-primary-light-7, #c6e2ff);
 $primary-light-9: var(--#{$namespace}-color-primary-light-9, #ecf5ff);
 $success: var(--#{$namespace}-color-success, #67c23a);
@@ -21,7 +23,7 @@ $warning: var(--#{$namespace}-color-warning, #e6a23c);
 $warning-light-9: var(--#{$namespace}-color-warning-light-9, #fdf6ec);
 $danger: var(--#{$namespace}-color-danger, #f56c6c);
 $radius: var(--#{$namespace}-border-radius-base, 4px);
-$line-height: 1.5715;
+$line-height: math.div(22, 14);
 $gap: 8px;
 
 /* -------------------------------- Form Layout -------------------------------- */
@@ -90,8 +92,6 @@ $gap: 8px;
   &-label {
     position: relative;
     display: flex;
-    flex: 0 0 auto;
-    align-items: center;
     min-height: 30px;
     line-height: 32px;
     color: $text-heading;
@@ -172,7 +172,6 @@ $gap: 8px;
 
   &-control-content {
     display: flex;
-    align-items: center;
   }
 
   &-control-content-component {
@@ -192,6 +191,8 @@ $gap: 8px;
     > .#{$namespace}-switch,
     > .#{$namespace}-slider {
       width: 100%;
+      // 按盒边对齐，避免行盒按基线计算多出 0.2px 高度
+      vertical-align: top;
     }
 
     &-has-feedback-icon {
@@ -325,21 +326,36 @@ $gap: 8px;
     @include form-item-control-borderless;
   }
 
+  // 边框由外层容器承担（feedback-icon / inset / bordered-none）时，
+  // 默认尺寸的输入框相应减去 2px，与 antd 的盒模型一致
+  &:not(.#{$prefix}-item-size-small):not(.#{$prefix}-item-size-large) {
+    &.#{$prefix}-item-inset .#{$namespace}-input__inner,
+    &.#{$prefix}-item-bordered-none .#{$namespace}-input__inner,
+    .#{$prefix}-item-control-content-component-has-feedback-icon .#{$namespace}-input__inner {
+      height: calc(var(--#{$namespace}-input-inner-height) - 2px);
+    }
+  }
+
   &-inset {
     padding-inline-start: 12px;
-    border: 1px solid $border-color;
+    border: 1px solid $border-base;
     border-radius: $radius;
     transition: 0.3s all;
 
     @include form-item-control-borderless;
 
-    &:hover {
-      border-color: $border-hover;
+    // 焦点只在最外层容器上体现，内部控件保持无边框（与 antd 一致）
+    &.#{$prefix}-item-active {
+      @include form-item-control-borderless;
     }
 
-    &-active {
+    &.#{$prefix}-item-inset-active {
       border-color: $primary;
       box-shadow: 0 0 0 2px $primary-light-9;
+    }
+
+    &:hover {
+      border-color: $primary-light-3;
     }
   }
 
@@ -544,6 +560,39 @@ $gap: 8px;
 
   &-label-align-right > .#{$prefix}-item-label {
     justify-content: flex-end;
+  }
+}
+
+// feedbackLayout=popover 浮层：尺寸对齐 antd Popover（12px 内边距、14px 字号、22px 行高、8px 圆角）
+.#{$prefix}-item-popover.el-popper {
+  min-width: 0;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 22px;
+  border: none;
+  border-radius: 8px;
+  box-shadow:
+    0 6px 16px 0 rgb(0 0 0 / 8%),
+    0 3px 6px -4px rgb(0 0 0 / 12%),
+    0 9px 28px 8px rgb(0 0 0 / 5%);
+
+  > .#{$namespace}-popper__arrow::before {
+    border: none;
+    background: var(--#{$namespace}-bg-color-overlay, #fff);
+  }
+
+  // icon 与文字垂直居中对齐，避免线盒下沿偏差
+  .#{$prefix}-item-help {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .#{$namespace}-icon {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      margin: 0;
+    }
   }
 }
 

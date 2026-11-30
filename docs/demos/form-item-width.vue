@@ -37,13 +37,13 @@ const schema = createSchema({
   wrap: f.Select({
     title: '控件允许换行',
     decoratorProps: { wrapperWidth: 120, wrapperWrap: true },
+    enum: [
+      { label: '选项一', value: 1 },
+      { label: '选项二', value: 2 },
+      { label: '选项三', value: 3 },
+    ],
     componentProps: {
       multiple: true,
-      options: [
-        { label: '选项一', value: 1 },
-        { label: '选项二', value: 2 },
-        { label: '选项三', value: 3 },
-      ],
     },
   }),
   fullness: f.Input({

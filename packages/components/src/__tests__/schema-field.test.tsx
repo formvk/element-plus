@@ -25,12 +25,10 @@ describe('SchemaField 基础渲染', () => {
       name: f.Input({ title: '姓名' }),
       role: f.Select({
         title: '角色',
-        componentProps: {
-          options: [
-            { label: '管理员', value: 'admin' },
-            { label: '访客', value: 'guest' },
-          ],
-        },
+        enum: [
+          { label: '管理员', value: 'admin' },
+          { label: '访客', value: 'guest' },
+        ],
       }),
     })
 

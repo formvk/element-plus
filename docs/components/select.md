@@ -2,7 +2,7 @@
 
 下拉选择组件，基于 Element Plus `Select` 封装。Schema 中的 `enum` 会通过 `dataSource` 自动映射为 `options`，字段校验中时后缀展示加载图标；阅读态自动切换为 `TextSelect`。
 
-<demo vue="../demos/select.vue" title="单选 / 多选 / 搜索 / options" description="覆盖常见的 Select 配置，含 readPretty 阅读态" />
+<demo vue="../demos/select.vue" title="单选 / 多选 / 搜索" description="覆盖常见的 Select 配置，选项统一通过 Schema 的 enum 声明，含 readPretty 阅读态" />
 
 ## 何时使用
 

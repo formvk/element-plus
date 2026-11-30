@@ -1,8 +1,8 @@
 import { CircleCheck, CircleClose, QuestionFilled, Warning } from '@element-plus/icons-vue'
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/vue'
-import { ElTooltip } from 'element-plus'
-import { computed, defineComponent, h, provide, ref } from 'vue'
+import { ElIcon, ElTooltip } from 'element-plus'
+import { computed, defineComponent, provide, ref } from 'vue'
 import type { CSSProperties, PropType, VNodeChild } from 'vue'
 
 import { useFormItemLayout, useOverflow } from '../../hooks'
@@ -91,12 +91,14 @@ export const BaseItem = defineComponent({
       }
     })
 
+    const toCSSWidth = (width?: string | number) => (typeof width === 'number' ? `${width}px` : width)
+
     const labelStyle = computed<CSSProperties>(() => {
       const style = { ...(merged.value.labelStyle || {}) }
       const layout = merged.value
       if (layout.labelWidth) {
-        style.width = layout.labelWidth === 'auto' ? undefined : (layout.labelWidth as any)
-        style.maxWidth = layout.labelWidth === 'auto' ? undefined : (layout.labelWidth as any)
+        style.width = layout.labelWidth === 'auto' ? undefined : toCSSWidth(layout.labelWidth)
+        style.maxWidth = layout.labelWidth === 'auto' ? undefined : toCSSWidth(layout.labelWidth)
       }
       return style
     })
@@ -105,8 +107,8 @@ export const BaseItem = defineComponent({
       const style = { ...(merged.value.wrapperStyle || {}) }
       const layout = merged.value
       if (layout.wrapperWidth) {
-        style.width = layout.wrapperWidth === 'auto' ? undefined : (layout.wrapperWidth as any)
-        style.maxWidth = layout.wrapperWidth === 'auto' ? undefined : (layout.wrapperWidth as any)
+        style.width = layout.wrapperWidth === 'auto' ? undefined : toCSSWidth(layout.wrapperWidth)
+        style.maxWidth = layout.wrapperWidth === 'auto' ? undefined : toCSSWidth(layout.wrapperWidth)
       }
       return style
     })
@@ -120,7 +122,11 @@ export const BaseItem = defineComponent({
     const renderFeedbackStatusIcon = () => {
       const status = merged.value.feedbackStatus
       const Icon = status ? ICON_MAP[status] : null
-      return Icon ? <Icon /> : null
+      return Icon ? (
+        <ElIcon>
+          <Icon />
+        </ElIcon>
+      ) : null
     }
 
     const renderOverflowTooltip = () => (
@@ -162,7 +168,7 @@ export const BaseItem = defineComponent({
             <ElTooltip placement="top" persistent={false}>
               {{
                 content: () => layout.tooltip,
-                default: () => layout.tooltipIcon ?? h(QuestionFilled),
+                default: () => <ElIcon>{layout.tooltipIcon ?? <QuestionFilled />}</ElIcon>,
               }}
             </ElTooltip>
           </span>
@@ -196,7 +202,13 @@ export const BaseItem = defineComponent({
       const layout = merged.value
       if (layout.feedbackLayout === 'popover') {
         return (
-          <ElTooltip placement="top" visible={!!layout.feedbackText} persistent={false}>
+          <ElTooltip
+            placement="top"
+            visible={!!layout.feedbackText}
+            persistent={false}
+            effect="light"
+            popperClass={`${prefixCls}-popover`}
+          >
             {{
               content: () => (
                 <div

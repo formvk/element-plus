@@ -9,8 +9,13 @@
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createExpression, createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
+import { h } from 'vue'
 
 type FeedbackLayout = 'loose' | 'terse' | 'popover' | 'none'
+
+// feedbackIcon 接受任意 VNode，这里用文本模拟图标
+const CheckIcon = () => h('span', { style: { color: 'var(--vp-c-green-1, #52c41a)' } }, '✓')
+const CloseIcon = () => h('span', { style: { color: 'var(--vp-c-red-1, #ff4d4f)' } }, '✕')
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -71,7 +76,7 @@ const schema = createSchema({
       feedbackLayout: valuesExp.feedbackLayout,
       feedbackStatus: 'success',
       feedbackText: '已通过',
-      feedbackIcon: '✓',
+      feedbackIcon: h(CheckIcon),
     },
   }),
   customErrorIcon: f.Input({
@@ -80,7 +85,7 @@ const schema = createSchema({
       feedbackLayout: valuesExp.feedbackLayout,
       feedbackStatus: 'error',
       feedbackText: '未通过',
-      feedbackIcon: '✕',
+      feedbackIcon: h(CloseIcon),
     },
   }),
 })

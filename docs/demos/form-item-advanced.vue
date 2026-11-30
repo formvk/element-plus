@@ -9,6 +9,27 @@
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
+import { h } from 'vue'
+
+// tooltipIcon 接受任意 VNode，这里用一个带背景色的圆形问号模拟自定义图标
+const TooltipIcon = () =>
+  h(
+    'span',
+    {
+      style: {
+        display: 'inline-flex',
+        width: '14px',
+        height: '14px',
+        borderRadius: '50%',
+        background: 'var(--vp-c-yellow-1, #faad14)',
+        color: '#fff',
+        fontSize: '10px',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+    },
+    '?'
+  )
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -34,7 +55,7 @@ const schema = createSchema({
     title: '自定义 tooltipIcon',
     decoratorProps: {
       tooltip: '自定义图标',
-      tooltipIcon: '?',
+      tooltipIcon: h(TooltipIcon),
     },
   }),
   col: f.Input({

@@ -42,6 +42,45 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 <demo vue="../demos/form-item-advanced.vue" title="layout / size / tooltipLayout / tooltipIcon / labelCol / labelStyle / getPopupContainer" description="单项级别的布局与样式覆盖" />
 
+## 控件样式覆盖
+
+`FormItem` 只负责布局与状态展示，控件本身沿用 Element Plus 的原生视觉。只有在需要移除内部控件边框时（`inset`、`bordered: false`、`feedbackIcon`），桥接层才会统一覆盖内部控件的边框样式。
+
+这些覆盖统一收敛在 `packages/components/src/style/index.scss` 的 `form-item-control-borderless` mixin 中，由 `inset`、`bordered: false`、`feedbackIcon` 三种场景共用（`$namespace` 跟随 Element Plus 的命名空间，默认 `el`）：
+
+```scss
+@mixin form-item-control-borderless {
+  .#{$namespace}-input__wrapper,
+  .#{$namespace}-select__wrapper,
+  .#{$namespace}-textarea__inner {
+    box-shadow: none !important;
+  }
+
+  .#{$namespace}-input-number__increase,
+  .#{$namespace}-input-number__decrease {
+    border: none !important;
+  }
+}
+```
+
+Element Plus 的输入类控件用 `box-shadow: inset` 画边框，且 hover / focus 等状态都会重新写入 `box-shadow`，所以必须用 `!important` 覆盖。各控件对应的内部类如下：
+
+| 控件 | 被覆盖的内部类 | 覆盖属性 |
+| --- | --- | --- |
+| Input / Password / DatePicker / TimePicker / Cascader | `.el-input__wrapper` | `box-shadow` |
+| Select / TreeSelect | `.el-select__wrapper` | `box-shadow` |
+| Textarea | `.el-textarea__inner` | `box-shadow` |
+| InputNumber | `.el-input__wrapper`、`.el-input-number__increase` / `.el-input-number__decrease` | `box-shadow` / `border` |
+
+还有两个配套约定：
+
+- **焦点态只落在外层容器**：`inset` 聚焦时 `-active` 会给内部输入框重新加上 `box-shadow`，因此用 `.item-inset.item-active` 复合选择器再次移除；外框的 hover / focus 颜色由 `inset` 容器自身控制。
+- **盒模型补偿**：边框移除后，默认尺寸下内部输入框高度同步减去 2px（`--el-input-inner-height - 2px`），与 antd 去除边框后的盒模型一致；`inset` 场景由外层容器的 1px 边框补回总高度，small / large 尺寸沿用各自的高度规则。
+
+新增控件时，如果它的边框同样由 `box-shadow` 或内部按钮的 `border` 实现，需要把对应类名补进 mixin，并在下方示例中补充一行用于回归检查。
+
+<demo vue="../demos/form-item-controls.vue" title="各控件的 inset / bordered 覆盖" description="Input、Textarea、Select、InputNumber、DatePicker、TimePicker、Cascader、TreeSelect 在 inset 与 bordered=false 下的边框表现" />
+
 ## 属性
 
 Element Plus 参考：[FormItem](https://element-plus.org/zh-CN/component/form.html)。

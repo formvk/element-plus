@@ -367,7 +367,7 @@ export class Grid<Container extends HTMLElement> {
     return this.columns === this.children[this.childSize - 1]?.span
   }
 
-  connect = (container: Container) => {
+  connect(container: Container) {
     if (!container) return () => {}
     this.container = container
     let disposed = false

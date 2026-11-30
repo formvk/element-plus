@@ -36,11 +36,11 @@ const schema = createSchema({
   }),
   vertical: f.CheckboxGroup({
     title: '纵向排列',
+    enum: [
+      { label: '苹果', value: 'apple' },
+      { label: '香蕉', value: 'banana' },
+    ],
     componentProps: {
-      options: [
-        { label: '苹果', value: 'apple' },
-        { label: '香蕉', value: 'banana' },
-      ],
       style: { display: 'grid', gap: '8px' },
     },
   }),

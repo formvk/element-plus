@@ -35,13 +35,13 @@ const schema = createSchema({
   wrapperWrap: f.Select({
     title: '控件换行',
     decoratorProps: { wrapperWidth: 140, wrapperWrap: true },
+    enum: [
+      { label: '苹果', value: 'apple' },
+      { label: '香蕉', value: 'banana' },
+      { label: '樱桃', value: 'cherry' },
+    ],
     componentProps: {
       multiple: true,
-      options: [
-        { label: '苹果', value: 'apple' },
-        { label: '香蕉', value: 'banana' },
-        { label: '樱桃', value: 'cherry' },
-      ],
     },
   }),
 })
