@@ -36,7 +36,10 @@ export const Submit = defineComponent<ButtonProps & ISubmitProps>({
             if (props.onClick(e) === false) return
           }
           if (props.onSubmit && form.value) {
-            form.value.submit(props.onSubmit).then(props.onSubmitSuccess).catch(props.onSubmitFailed)
+            form.value
+              .submit(props.onSubmit)
+              .then(payload => props.onSubmitSuccess?.(payload))
+              .catch(feedbacks => props.onSubmitFailed?.(feedbacks))
           }
         }}
       >

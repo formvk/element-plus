@@ -37,7 +37,7 @@ const schema = createSchema({
     required: true,
     componentProps: { checkStrength: false, placeholder: '再次输入密码' },
     validator(value: any, _rule: any, ctx: any) {
-      if (value !== ctx.values.password) return '两次输入的密码不一致'
+      if (value !== ctx.form.values.password) return '两次输入的密码不一致'
     },
   }),
 })

@@ -47,7 +47,7 @@ const schema = createSchema({
 - 返回字符串表示错误信息；
 - 返回 `false` 表示校验失败（使用默认文案）；
 - 不返回 / 返回 `true` 表示通过；
-- `ctx.values` 可以读取整个表单的值，适合确认密码这类跨字段校验。
+- `ctx.form.values` 可以读取整个表单的值，适合确认密码这类跨字段校验。
 
 ```ts
 const schema = createSchema({
@@ -56,7 +56,7 @@ const schema = createSchema({
     title: '确认密码',
     required: true,
     validator(value, _rule, ctx) {
-      if (value !== ctx.values.password) return '两次输入的密码不一致'
+      if (value !== ctx.form.values.password) return '两次输入的密码不一致'
     },
   }),
 })

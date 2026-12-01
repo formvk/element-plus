@@ -34,15 +34,21 @@ $gap: 8px;
   gap: 0;
 }
 
-.#{$prefix}-layout-inline {
+.#{$prefix}-layout-inline,
+.#{$prefix}-form-inline > form {
   display: flex;
   flex-wrap: wrap;
   flex-direction: row;
   align-items: flex-start;
+  gap: 0 16px;
 
   > .#{$prefix}-item {
     flex: 0 0 auto;
   }
+}
+
+.#{$prefix}-form-inline .#{$prefix}-item {
+  flex: 0 0 auto;
 }
 
 /* -------------------------------- Form Item -------------------------------- */

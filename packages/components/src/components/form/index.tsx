@@ -37,7 +37,7 @@ export const Form = defineComponent<FormProps>({
               onSubmit(e: Event) {
                 e?.stopPropagation?.()
                 e?.preventDefault?.()
-                innerForm.submit(props.onAutoSubmit).catch(props.onAutoSubmitFailed)
+                innerForm.submit(props.onAutoSubmit).catch(feedbacks => props.onAutoSubmitFailed?.(feedbacks))
               },
             },
             slots.default?.()
