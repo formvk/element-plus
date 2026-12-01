@@ -79,6 +79,8 @@ $gap: 8px;
   display: flex;
   margin-bottom: 24px;
   font-size: 14px;
+  // 帮助信息出现 / 收起时外边距同步过渡，避免高度变化产生跳动
+  transition: margin-bottom 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
 
   &-layout-vertical {
     display: block;
@@ -237,7 +239,6 @@ $gap: 8px;
     width: 16px;
   }
 
-  &-help,
   &-extra {
     clear: both;
     min-height: 22px;
@@ -245,6 +246,37 @@ $gap: 8px;
     color: $text-secondary;
     line-height: 22px;
     transition: color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  // 帮助信息容器常驻，用 grid-template-rows 过渡实现展开 / 收起
+  &-help {
+    display: grid;
+    grid-template-rows: 0fr;
+    clear: both;
+    padding-top: 0;
+    color: $text-secondary;
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition:
+      grid-template-rows 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+      opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+      transform 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+      color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+
+    &-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    &-content {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      line-height: 22px;
+    }
   }
 
   &-error-help {
@@ -408,9 +440,12 @@ $gap: 8px;
       line-height: 1.5;
     }
 
-    .#{$prefix}-item-help,
     .#{$prefix}-item-extra {
       min-height: 20px;
+      line-height: 20px;
+    }
+
+    .#{$prefix}-item-help-content {
       line-height: 20px;
     }
 
@@ -469,9 +504,12 @@ $gap: 8px;
       line-height: 1.5;
     }
 
-    .#{$prefix}-item-help,
     .#{$prefix}-item-extra {
       min-height: 24px;
+      line-height: 24px;
+    }
+
+    .#{$prefix}-item-help-content {
       line-height: 24px;
     }
 
@@ -599,31 +637,6 @@ $gap: 8px;
       height: 22px;
       margin: 0;
     }
-  }
-}
-
-@keyframes #{$prefix}-show-help-in {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.#{$prefix}-item-help {
-  &-appear,
-  &-enter {
-    animation-duration: 0.3s;
-    animation-fill-mode: both;
-    animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
-  }
-
-  &-appear-active,
-  &-enter-active {
-    animation-name: #{$prefix}-show-help-in;
   }
 }
 

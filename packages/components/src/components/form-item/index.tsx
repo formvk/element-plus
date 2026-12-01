@@ -2,7 +2,7 @@ import { CircleCheck, CircleClose, QuestionFilled, Warning } from '@element-plus
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/vue'
 import { ElIcon, ElTooltip } from 'element-plus'
-import { computed, defineComponent, provide, ref } from 'vue'
+import { computed, defineComponent, provide, ref, watch } from 'vue'
 import type { CSSProperties, PropType, VNodeChild } from 'vue'
 
 import { useFormItemLayout, useOverflow } from '../../hooks'
@@ -77,6 +77,8 @@ export const BaseItem = defineComponent({
   },
   setup(props, { slots, attrs }) {
     const active = ref(false)
+    // 帮助信息收起动画期间继续展示上一次的文本
+    const lastFeedbackText = ref<VNodeChild>()
     const formLayout = useFormItemLayout(props as IFormItemProps)
     const { containerRef, contentRef, overflow } = useOverflow<HTMLDivElement, HTMLSpanElement>()
     const prefixCls = usePrefixCls('item', props)
@@ -90,6 +92,15 @@ export const BaseItem = defineComponent({
         wrapperAlign: layout.wrapperAlign ?? 'left',
       }
     })
+
+    // 收起动画期间保留上一次的反馈文本，关闭后内容再随容器高度一起隐藏
+    watch(
+      () => merged.value.feedbackText,
+      text => {
+        if (text) lastFeedbackText.value = text as VNodeChild
+      },
+      { immediate: true }
+    )
 
     const toCSSWidth = (width?: string | number) => (typeof width === 'number' ? `${width}px` : width)
 
@@ -215,6 +226,7 @@ export const BaseItem = defineComponent({
                   class={cls({
                     [`${prefixCls}-${layout.feedbackStatus}-help`]: !!layout.feedbackStatus,
                     [`${prefixCls}-help`]: true,
+                    [`${prefixCls}-help-open`]: true,
                   })}
                 >
                   {renderFeedbackStatusIcon()} {layout.feedbackText}
@@ -284,16 +296,19 @@ export const BaseItem = defineComponent({
               </div>
               {layout.addonAfter && <div class={cls(`${prefixCls}-addon-after`)}>{layout.addonAfter}</div>}
             </div>
-            {!!layout.feedbackText && layout.feedbackLayout !== 'popover' && layout.feedbackLayout !== 'none' && (
+            {layout.feedbackLayout !== 'popover' && layout.feedbackLayout !== 'none' && (
+              // 容器常驻，通过 grid-template-rows 0fr -> 1fr 过渡实现展开 / 收起
               <div
+                aria-hidden={!layout.feedbackText}
                 class={cls({
                   [`${prefixCls}-${layout.feedbackStatus}-help`]: !!layout.feedbackStatus,
                   [`${prefixCls}-help`]: true,
-                  [`${prefixCls}-help-enter`]: true,
-                  [`${prefixCls}-help-enter-active`]: true,
+                  [`${prefixCls}-help-open`]: !!layout.feedbackText,
                 })}
               >
-                {layout.feedbackText as VNodeChild}
+                <div class={cls(`${prefixCls}-help-content`)}>
+                  {(layout.feedbackText as VNodeChild) ?? lastFeedbackText.value}
+                </div>
               </div>
             )}
             {layout.extra && <div class={cls(`${prefixCls}-extra`)}>{layout.extra}</div>}
