@@ -1,22 +1,15 @@
 <template>
   <OptionsProvider>
-    <div :style="stackStyle">
-      <div :style="controlStyle">
-        <span>表单变体</span>
-        <ElSegmented v-model="variant" :options="variantOptions" />
-      </div>
-      <Form :form="form" layout="vertical" :inset="variant === 'inset'" :bordered="variant !== 'borderless'">
-        <SchemaField :schema="schema" />
-      </Form>
-    </div>
+    <Form :form="form" layout="vertical" :inset="variant === 'inset'" :bordered="variant !== 'borderless'">
+      <SchemaField :schema="schema" />
+    </Form>
   </OptionsProvider>
 </template>
 
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ElSegmented } from 'element-plus'
-import { ref } from 'vue'
+import { computed } from 'vue'
 
 type Variant = 'default' | 'inset' | 'borderless'
 
@@ -27,13 +20,15 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const variantOptions: { label: string; value: Variant }[] = [
-  { label: 'default', value: 'default' },
-  { label: 'inset', value: 'inset' },
-  { label: 'borderless', value: 'borderless' },
-]
-
 const schema = createSchema({
+  variant: f.Segmented({
+    title: '表单变体',
+    enum: [
+      { label: 'default', value: 'default' },
+      { label: 'inset', value: 'inset' },
+      { label: 'borderless', value: 'borderless' },
+    ],
+  }),
   input: f.Input({ title: 'Input', required: true }),
   number: f.InputNumber({
     title: 'InputNumber',
@@ -52,8 +47,6 @@ const schema = createSchema({
   password: f.Password({ title: 'Password' }),
 })
 
-const form = createForm()
-const variant = ref<Variant>('default')
-const stackStyle = { display: 'grid', gap: '12px' }
-const controlStyle = { display: 'flex', alignItems: 'center', gap: '8px' }
+const form = createForm({ values: { variant: 'default' } })
+const variant = computed(() => form.getValuesIn('variant') as Variant)
 </script>

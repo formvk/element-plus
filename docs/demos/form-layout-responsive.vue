@@ -6,10 +6,6 @@
           容器宽度：{{ width }}px
           <ElSlider v-model="width" :min="320" :max="860" />
         </label>
-        <label :style="controlStyle">
-          direction：
-          <ElSegmented v-model="direction" :options="directions" />
-        </label>
       </div>
       <!-- 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 -->
       <Form
@@ -33,8 +29,8 @@
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ElSegmented, ElSlider } from 'element-plus'
-import { ref } from 'vue'
+import { ElSlider } from 'element-plus'
+import { computed, ref } from 'vue'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -44,6 +40,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 })
 
 const schema = createSchema({
+  direction: f.Segmented({
+    title: 'direction',
+    enum: [
+      { label: 'ltr', value: 'ltr' },
+      { label: 'rtl', value: 'rtl' },
+    ],
+  }),
   username: f.Input({ title: '用户名' }),
   email: f.Input({ title: '邮箱' }),
   role: f.Select({
@@ -56,10 +59,8 @@ const schema = createSchema({
   remark: f.Input({ title: '备注' }),
 })
 
-const form = createForm()
+const form = createForm({ values: { direction: 'ltr' } })
 const width = ref(520)
-const direction = ref<'ltr' | 'rtl'>('ltr')
-const directions = ['ltr', 'rtl']
+const direction = computed(() => form.getValuesIn('direction') as 'ltr' | 'rtl')
 const controlAreaStyle = { display: 'grid', gap: '8px', marginBottom: '12px' }
-const controlStyle = { display: 'flex', alignItems: 'center', gap: '8px' }
 </script>

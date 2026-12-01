@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { PopupForm, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
+import { PopupForm, Segmented, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { PopupModel } from '@formvk/models'
 import { createSchema, createSchemaOptions } from '@formvk/vue'
-import { ElButton, ElSegmented, ElSpace } from 'element-plus'
+import { ElButton, ElSpace } from 'element-plus'
 import { ref } from 'vue'
 
 // 样式副作用导入，无需绑定变量
@@ -42,7 +42,7 @@ const popup = new PopupModel(async (values: Record<string, unknown>) => {
   <OptionsProvider>
     <div class="demo">
       <ElSpace>
-        <ElSegmented v-model="type" :options="typeOptions" />
+        <Segmented v-model="type" :options="typeOptions" />
         <ElButton type="primary" @click="popup.open()">新增用户</ElButton>
       </ElSpace>
       <PopupForm :type="type" :popup="popup" title="新增用户" :schema="schema" />

@@ -31,6 +31,8 @@ export type { ITextProps } from './preview-text'
 
 export { InternalRadio, Radio, RadioGroup } from './radio'
 
+export { Segmented } from './segmented'
+
 export { Select } from './select'
 
 export { Switch } from './switch'

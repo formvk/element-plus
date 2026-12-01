@@ -3,7 +3,7 @@
     <div :style="{ display: 'grid', gap: '24px' }">
       <label :style="controlStyle">
         align：
-        <ElSegmented v-model="align" :options="aligns" />
+        <Segmented v-model="align" :options="aligns" />
       </label>
 
       <Form :form="form">
@@ -43,13 +43,13 @@ import {
   Form,
   FormButtonGroup,
   Reset,
+  Segmented,
   Submit,
   arrayComponents,
   fieldComponents,
   voidComponents,
 } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ElSegmented } from 'element-plus'
 import { ref } from 'vue'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({

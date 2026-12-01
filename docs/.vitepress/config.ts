@@ -216,6 +216,7 @@ export default defineConfig({
                 { text: 'Password', link: '/components/password' },
                 { text: 'InputNumber', link: '/components/input-number' },
                 { text: 'Select', link: '/components/select' },
+                { text: 'Segmented', link: '/components/segmented' },
                 { text: 'Radio', link: '/components/radio' },
                 { text: 'Checkbox', link: '/components/checkbox' },
                 { text: 'Switch', link: '/components/switch' },

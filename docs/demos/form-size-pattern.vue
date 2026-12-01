@@ -1,24 +1,18 @@
 <template>
   <OptionsProvider>
-    <div :style="stackStyle">
-      <ElSpace wrap>
-        <span>尺寸</span>
-        <ElSegmented v-model="size" :options="sizeOptions" />
-        <span>交互模式</span>
-        <ElSegmented v-model="mode" :options="modeOptions" />
-      </ElSpace>
-      <Form :form="form" layout="vertical" :size="size">
-        <SchemaField :schema="schema" />
-      </Form>
-    </div>
+    <Form :form="form" layout="vertical" :size="size">
+      <SchemaField :schema="schema" />
+    </Form>
   </OptionsProvider>
 </template>
 
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ElSegmented, ElSpace } from 'element-plus'
-import { ref, watch } from 'vue'
+import { computed, watch } from 'vue'
+
+type Size = 'small' | 'default' | 'large'
+type Mode = 'editable' | 'disabled' | 'readPretty'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -28,6 +22,22 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 })
 
 const schema = createSchema({
+  size: f.Segmented({
+    title: '尺寸',
+    enum: [
+      { label: 'small', value: 'small' },
+      { label: 'default', value: 'default' },
+      { label: 'large', value: 'large' },
+    ],
+  }),
+  mode: f.Segmented({
+    title: '交互模式',
+    enum: [
+      { label: 'editable', value: 'editable' },
+      { label: 'disabled', value: 'disabled' },
+      { label: 'readPretty', value: 'readPretty' },
+    ],
+  }),
   username: f.Input({ title: '用户名' }),
   role: f.Select({
     title: '角色',
@@ -39,29 +49,29 @@ const schema = createSchema({
   enabled: f.Switch({ title: '启用' }),
 })
 
-type Size = 'small' | 'default' | 'large'
-type Mode = 'editable' | 'disabled' | 'readPretty'
-
-const sizeOptions: { label: string; value: Size }[] = [
-  { label: 'small', value: 'small' },
-  { label: 'default', value: 'default' },
-  { label: 'large', value: 'large' },
-]
-
-const modeOptions: { label: string; value: Mode }[] = [
-  { label: 'editable', value: 'editable' },
-  { label: 'disabled', value: 'disabled' },
-  { label: 'readPretty', value: 'readPretty' },
-]
-
 const form = createForm({
-  values: { username: 'Alice', role: 'admin', enabled: true },
+  values: {
+    size: 'default',
+    mode: 'editable',
+    username: 'Alice',
+    role: 'admin',
+    enabled: true,
+  },
 })
-const size = ref<Size>('default')
-const mode = ref<Mode>('editable')
-const stackStyle = { display: 'grid', gap: '12px' }
+// 尺寸直接由表单值派生
+const size = computed(() => form.getValuesIn('size') as Size)
 
-watch(mode, value => {
-  form.setPattern(value)
-})
+watch(
+  () => form.getValuesIn('mode') as Mode,
+  value => {
+    form.setPattern(value)
+    // 开关字段自身保持可操作，避免切到 disabled / readPretty 后无法切回
+    form.setFieldState('size', state => {
+      state.pattern = 'editable'
+    })
+    form.setFieldState('mode', state => {
+      state.pattern = 'editable'
+    })
+  }
+)
 </script>

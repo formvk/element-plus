@@ -23,6 +23,7 @@
 | [Password](/components/password)      | 密码输入，可显示强度提示                |
 | [InputNumber](/components/input-number) | 数字输入                              |
 | [Select](/components/select)          | 下拉选择                                |
+| [Segmented](/components/segmented)    | 分段控制器                              |
 | [Radio](/components/radio)            | 单选框，分组使用 `RadioGroup`           |
 | [Checkbox](/components/checkbox)      | 复选框，分组使用 `CheckboxGroup`        |
 | [Switch](/components/switch)          | 开关                                    |

@@ -1,22 +1,17 @@
 <template>
   <OptionsProvider>
-    <div :style="stackStyle">
-      <label :style="controlStyle">
-        layout：
-        <ElSegmented v-model="layout" :options="layouts" />
-      </label>
-      <Form :form="form" :layout="layout">
-        <SchemaField :schema="schema" />
-      </Form>
-    </div>
+    <Form :form="form" :layout="layout">
+      <SchemaField :schema="schema" />
+    </Form>
   </OptionsProvider>
 </template>
 
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/element-plus'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { ElSegmented } from 'element-plus'
-import { ref } from 'vue'
+import { computed } from 'vue'
+
+type Layout = 'horizontal' | 'vertical' | 'inline'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
   components: fieldComponents,
@@ -26,6 +21,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 })
 
 const schema = createSchema({
+  layout: f.Segmented({
+    title: 'layout',
+    enum: [
+      { label: 'horizontal', value: 'horizontal' },
+      { label: 'vertical', value: 'vertical' },
+      { label: 'inline', value: 'inline' },
+    ],
+  }),
   username: f.Input({ title: '用户名', required: true }),
   role: f.Select({
     title: '角色',
@@ -37,14 +40,7 @@ const schema = createSchema({
   remark: f.Input({ title: '备注' }),
 })
 
-const layouts = [
-  { label: 'horizontal', value: 'horizontal' },
-  { label: 'vertical', value: 'vertical' },
-  { label: 'inline', value: 'inline' },
-]
-
-const form = createForm()
-const layout = ref<'horizontal' | 'vertical' | 'inline'>('horizontal')
-const stackStyle = { display: 'grid', gap: '12px' }
-const controlStyle = { display: 'flex', alignItems: 'center', gap: '8px' }
+const form = createForm({ values: { layout: 'horizontal' } })
+// 布局直接由表单值派生，不需要额外的 ref 状态
+const layout = computed(() => form.getValuesIn('layout') as Layout)
 </script>
